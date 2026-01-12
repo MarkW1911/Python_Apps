@@ -1,0 +1,5 @@
+.env
+venv/
+__ppycache__/
+node_mdules/
+.DS Store
