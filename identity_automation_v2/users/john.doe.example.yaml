@@ -1,0 +1,36 @@
+# =============================================================================
+# User Onboarding/Offboarding Definition
+# =============================================================================
+# Save as: users/john.doe.yaml
+# Run with: identity-auto onboard users/john.doe.yaml
+#           identity-auto offboard users/john.doe.yaml
+
+# Required fields
+email: john.doe@example.com
+first_name: John
+last_name: Doe
+
+# Optional fields
+department: Engineering
+job_title: Software Engineer
+manager_email: jane.smith@example.com
+employee_id: EMP001
+location: San Francisco
+
+# Optional: Override which adapters to use (omit to use all enabled in config)
+# If specified, only these adapters will be used regardless of config
+adapters:
+  - azure_ad
+  - zoom
+  - miro
+
+# Optional: Clone Azure AD groups from another user
+# The new user will be added to all the same groups as this user
+clone_groups_from: jane.smith@example.com
+
+# Optional: Adapter-specific settings (override defaults from config)
+adapter_settings:
+  zoom:
+    license_type: Licensed
+  chatgpt:
+    role: reader

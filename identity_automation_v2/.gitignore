@@ -1,0 +1,41 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+logs/
+*.log
+
+# Config (contains secrets!)
+config/config.yaml
+config/config.yml
+config/*.yaml
+!config/*.example.yaml
+
+# User files (may contain PII)
+users/*.yaml
+!users/*.example.yaml
+
+# OS
+.DS_Store
+Thumbs.db

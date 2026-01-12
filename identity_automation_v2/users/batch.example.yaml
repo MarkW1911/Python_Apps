@@ -1,0 +1,40 @@
+# =============================================================================
+# Batch User Onboarding/Offboarding
+# =============================================================================
+# Process multiple users at once
+# Run with: identity-auto onboard users/new_hires_jan.yaml
+#           identity-auto offboard users/terminations_jan.yaml
+
+# Optional: Default adapters for all users in this file
+default_adapters:
+  - azure_ad
+  - zoom
+  - miro
+  - hubspot
+
+# List of users to process
+users:
+  - email: alice.johnson@example.com
+    first_name: Alice
+    last_name: Johnson
+    department: Marketing
+    job_title: Marketing Manager
+
+  - email: bob.williams@example.com
+    first_name: Bob
+    last_name: Williams
+    department: Engineering
+    job_title: Senior Developer
+    manager_email: alice.johnson@example.com
+    # Override adapters for this specific user
+    adapters:
+      - azure_ad
+      - zoom
+      - chatgpt
+
+  - email: carol.davis@example.com
+    first_name: Carol
+    last_name: Davis
+    department: Sales
+    job_title: Account Executive
+    location: New York

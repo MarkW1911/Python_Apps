@@ -1,0 +1,96 @@
+# =============================================================================
+# Identity Automation Configuration
+# =============================================================================
+# Copy this file to config.yaml and update with your values
+
+# Global settings
+settings:
+  log_level: INFO                    # DEBUG, INFO, WARNING, ERROR
+  log_file: logs/identity_automation.log
+  dry_run: false                     # Set true to test without making changes
+
+# =============================================================================
+# Adapter Configurations
+# =============================================================================
+# Enable/disable and configure each adapter independently
+
+adapters:
+  # ---------------------------------------------------------------------------
+  # Azure AD / Microsoft Entra ID
+  # ---------------------------------------------------------------------------
+  # Two authentication modes:
+  #   1. Interactive (device code) - Just set tenant_id, sign in via browser
+  #   2. App-only (service principal) - Set all three: tenant_id, client_id, client_secret
+  #
+  azure_ad:
+    enabled: true
+    tenant_id: "your-tenant-id"       # Required - your Azure AD tenant ID
+    # For interactive auth (sign in as yourself): leave client_id and client_secret empty
+    # For app-only auth (automation): set both client_id and client_secret
+    client_id: ""                     # Optional - app registration client ID
+    client_secret: ""                 # Optional - app registration secret
+    default_usage_location: "US"
+    # Optional: License SKUs to assign to new users
+    license_skus: []
+    # Optional: Group IDs to add new users to
+    default_groups: []
+
+  # ---------------------------------------------------------------------------
+  # Zoom (SCIM)
+  # ---------------------------------------------------------------------------
+  zoom:
+    enabled: false
+    base_url: "https://api.zoom.us/scim2"
+    scim_token: "your-zoom-scim-token"
+    # Optional: Default license type (Basic, Licensed, etc.)
+    default_license_type: "Licensed"
+
+  # ---------------------------------------------------------------------------
+  # Miro (SCIM)
+  # ---------------------------------------------------------------------------
+  miro:
+    enabled: false
+    base_url: "https://miro.com/api/v1/scim"
+    scim_token: "your-miro-scim-token"
+    # Optional: Default role (member, admin)
+    default_role: "member"
+
+  # ---------------------------------------------------------------------------
+  # HubSpot
+  # ---------------------------------------------------------------------------
+  hubspot:
+    enabled: false
+    base_url: "https://api.hubapi.com"
+    access_token: "your-hubspot-private-app-token"
+    # Optional: Default role name
+    default_role: "user"
+
+  # ---------------------------------------------------------------------------
+  # Zoho
+  # ---------------------------------------------------------------------------
+  zoho:
+    enabled: false
+    base_url: "https://directory.zoho.com"
+    client_id: "your-zoho-client-id"
+    client_secret: "your-zoho-client-secret"
+    refresh_token: "your-zoho-refresh-token"
+    organization_id: "your-zoho-org-id"
+
+  # ---------------------------------------------------------------------------
+  # RingCentral (SCIM)
+  # ---------------------------------------------------------------------------
+  ringcentral:
+    enabled: false
+    base_url: "https://platform.ringcentral.com/scim/v2"
+    scim_token: "your-ringcentral-scim-token"
+
+  # ---------------------------------------------------------------------------
+  # ChatGPT / OpenAI
+  # ---------------------------------------------------------------------------
+  chatgpt:
+    enabled: false
+    base_url: "https://api.openai.com/v1"
+    api_key: "your-openai-api-key"
+    organization_id: "your-org-id"
+    # Optional: Default role (owner, reader, writer)
+    default_role: "reader"
